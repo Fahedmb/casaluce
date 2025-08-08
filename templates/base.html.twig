@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+        {# Run `composer require symfony/webpack-encore-bundle` and uncomment the following Encore helpers to start using Symfony UX #}
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('app') }}
+{% endblock %}
+        
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Custom CSS -->
+        <style>
+            :root {
+                --primary-color: #1f1d17;    /* Fond sombre */
+                --secondary-color: #d0b66b;  /* Or */
+                --accent-color: #ffffff;     /* Blanc */
+                --light-bg: #1f1d17;        /* Fond sombre plus clair */
+                --dark-text: #d0b66b;       /* Texte doré */
+                --success-color: #d0b66b;    /* Or pour le succès */
+            }
+            
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                background-color: #ffffff;
+            }
+
+            main {
+                flex: 1;
+            }
+
+.card.h-100 .card-body .card-title,
+.card.h-100 .card-body .card-text {
+    margin-bottom: 0.5rem;
+    flex-shrink: 0;
+}
+            /* Styles spécifiques pour les sections sombres */
+            .dark-section {
+                background-color: #fff;
+                color: #d0b66b;
+            }
+
+            .dark-section h1,
+            .dark-section h2,
+            .dark-section h3,
+            .dark-section h4,
+            .dark-section h5,
+            .dark-section h6 {
+                color: #d0b66b;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+
+            .dark-section p {
+                color: #d0b66b;
+            }
+
+            .dark-section a {
+                color: #d0b66b;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .dark-section a:hover {
+                color: #fff;
+                text-shadow: 0 0 10px #d0b66b;
+            }
+
+            /* Styles spécifiques pour les sections claires */
+            .light-section {
+                background-color: #ffffff;
+                color: #1f1d17;
+            }
+
+            .light-section h1,
+            .light-section h2,
+            .light-section h3,
+            .light-section h4,
+            .light-section h5,
+            .light-section h6 {
+                color: #1f1d17;
+            }
+        .card.h-100 .card-body .h5.text-primary {
+        color: #d0b66b !important;
+}
+    
+    .card.h-100 {
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body .d-flex.gap-2 {
+        margin-top: auto;
+    }
+
+    .card.h-100 {
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body .d-flex.gap-2 {
+        margin-top: auto;
+    }
+    .card.h-100 .card-body .price-stock {
+        margin-top: 0.75rem;
+        margin-bottom: 0.25rem;
+        text-align: right;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card.h-100 {
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .card.h-100 .card-body .d-flex.gap-2 {
+        margin-top: auto;
+    }
+    .card.h-100 .stock-badge {
+        margin-top: 0.75rem;
+        margin-bottom: 0.25rem;
+        text-align: right;
+    }
+
+            .navbar {
+                background: #1f1d17;
+                padding: 0.8rem 0;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+
+            .navbar-brand {
+                padding: 0;
+            }
+
+            .navbar-brand img {
+                transition: transform 0.3s ease;
+            }
+
+            .navbar-brand img:hover {
+                transform: scale(1.05);
+            }
+
+            .navbar-nav .nav-link {
+                color: #d0b66b !important;
+                font-weight: 500;
+                padding: 0.5rem 1rem;
+                transition: all 0.3s ease;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: #FFF !important;
+                transform: translateY(-2px);
+                text-shadow: 0 0 10px #d0b66b;
+            }
+
+            .dropdown-menu {
+                background: #000000;
+                border: 1px solid #333;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            }
+
+            .dropdown-item {
+                color: #d0b66b !important;
+                transition: all 0.3s ease;
+            }
+
+            .dropdown-item:hover {
+                background: #222;
+                color: #FFF !important;
+                text-shadow: 0 0 10px #d0b66b;
+            }
+
+            .dropdown-divider {
+                border-color: #333;
+            }            .btn {
+                border: none;
+                border-radius: 25px;
+                padding: 10px 25px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+
+            .btn-primary {
+                background: #1f1d17;
+                color: #d0b66b;
+                border: 1px solid #d0b66b;
+            }
+            
+            .btn-primary:hover {
+                background: #d0b66b;
+                color: #1f1d17;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(208, 182, 107, 0.3);
+            }
+
+            .btn-secondary {
+                background: #d0b66b;
+                color: #1f1d17;
+            }
+
+            .btn-secondary:hover {
+                background: #1f1d17;
+                color: #d0b66b;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(31, 29, 23, 0.3);
+            }
+            
+            /* Style de carte pour les sections sombres */
+            .dark-section .card {
+                border: 1px solid #d0b66b;
+                border-radius: 15px;
+                background: #fff;
+                color: #d0b66b;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+                margin-bottom: 1.5rem;
+            }
+            
+            .dark-section .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(208, 182, 107, 0.2);
+                border-color: #fff;
+            }
+
+            .dark-section .card-title {
+                color: #1f1d17;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                font-weight: 600;
+            }
+
+            .dark-section .card-text {
+                color: #1f1d17;
+            }
+
+            /* Style de carte pour les sections claires */
+            .light-section .card {
+                border: 1px solid #1f1d17;
+                border-radius: 15px;
+                background: #ffffff;
+                color: #1f1d17;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                transition: all 0.3s ease;
+                margin-bottom: 1.5rem;
+            }
+
+            .light-section .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(31, 29, 23, 0.2);
+            }
+
+            .light-section .card-title {
+                color: #1f1d17;
+                font-weight: 600;
+            }
+
+            .light-section .card-text {
+                color: #1f1d17;
+            }
+            
+            .hero-section {
+                background: #1f1d17;
+                color: #d0b66b;
+                padding: 100px 0;
+                margin-bottom: 50px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('/images/logo1.jpg') no-repeat center center;
+                background-size: cover;
+                opacity: 0.05;
+                z-index: 0;
+                filter: sepia(0.5);
+            }
+
+            .hero-section > * {
+                position: relative;
+                z-index: 1;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+
+            /* Styles pour les prix */
+            .price {
+                color: #d0b66b;
+                font-size: 1.5rem;
+                font-weight: bold;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                display: inline-block;
+                margin: 0.5rem 0;
+            }
+
+            .price-regular {
+                color: #d0b66b;
+                font-size: 1.25rem;
+                font-weight: 500;
+            }
+
+            .price-old {
+                color: rgba(208, 182, 107, 0.7);
+                text-decoration: line-through;
+                font-size: 1rem;
+                margin-right: 0.5rem;
+            }
+
+            /* Style pour les boutons d'action */
+            .btn-explore,
+            .btn-view-all {
+                background: transparent;
+                color: #d0b66b;
+                border: 2px solid #d0b66b;
+                border-radius: 30px;
+                padding: 12px 35px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                transition: all 0.3s ease;
+                margin: 1rem 0;
+            }
+
+            .btn-explore:hover,
+            .btn-view-all:hover {
+                background: #d0b66b;
+                color: #1f1d17;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(208, 182, 107, 0.3);
+            }
+
+            /* Style pour les badges */
+            .badge {
+                padding: 8px 15px;
+                border-radius: 20px;
+                font-weight: 500;
+                background: #d0b66b;
+                padding-top: 0;
+                transition: all 0.3s ease;
+            }
+
+                .text-gold { color: #d0b66b; }
+                .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+                    color: #d0b66b;
+                    font-weight: bold;
+                }
+           
+            .badge-primary {
+                margin-top: 0;
+                color: #d0b66b;
+                border: 1px solid #d0b66b;
+            }
+
+            /* Style pour les formulaires en section sombre */
+            .dark-section .form-control {
+                background-color: #1f1d17;
+                border: 2px solid #d0b66b;
+                color: #d0b66b;
+                border-radius: 10px;
+            }
+
+            .dark-section .form-control:focus {
+                background-color: #1f1d17;
+                border-color: #fff;
+                box-shadow: 0 0 0 0.2rem rgba(208, 182, 107, 0.25);
+                color: #d0b66b;
+            }
+
+            .dark-section .form-control::placeholder {
+                color: rgba(208, 182, 107, 0.7);
+            }
+
+            .dark-section .form-label {
+                color: #d0b66b;
+                font-weight: 500;
+            }
+
+            .dark-section .form-text {
+                color: rgba(208, 182, 107, 0.8);
+            }
+
+            /* Style pour les formulaires en section claire */
+            .light-section .form-control {
+                background-color: #ffffff;
+                border: 2px solid #1f1d17;
+                color: #1f1d17;
+                border-radius: 10px;
+            }
+
+            .light-section .form-control:focus {
+                border-color: #d0b66b;
+                box-shadow: 0 0 0 0.2rem rgba(31, 29, 23, 0.1);
+                color: #1f1d17;
+            }
+
+            .light-section .form-control::placeholder {
+                color: rgba(31, 29, 23, 0.5);
+            }
+
+            .light-section .form-label {
+                color: #1f1d17;
+                font-weight: 500;
+            }
+
+            .light-section .form-text {
+                color: rgba(31, 29, 23, 0.8);
+            }
+
+            /* Style pour les alertes */
+            .alert {
+                border: 1px solid #d0b66b;
+                border-radius: 10px;
+                background: #1f1d17;
+                color: #d0b66b;
+                box-shadow: 0 2px 4px rgba(208, 182, 107, 0.1);
+            }
+
+            .alert-success {
+                background: #d0b66b;
+                color: #1f1d17;
+            }
+
+            .alert-danger {
+                background: #1f1d17;
+                border-color: #dc3545;
+                color: #dc3545;
+            }
+            
+            .footer {
+                background: #1f1d17;
+                color: #d0b66b;
+                padding: 50px 0 20px;
+                margin-top: 100px;
+                border-top: 1px solid #333;
+            }
+
+            .footer h5 {
+                color: #fff;
+                margin-bottom: 20px;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+
+            .footer a {
+                color: #d0b66b !important;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .footer a:hover {
+                color: #fff !important;
+                text-shadow: 0 0 10px #d0b66b;
+            }
+
+            .footer hr {
+                border-color: #333;
+                margin: 30px 0;
+            }
+
+            .footer .text-center {
+                color: #d0b66b;
+            }
+            
+            .cart-badge {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: #d0b66b;
+                color: #1f1d17;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                font-size: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+            
+            .alert {
+                border-radius: 10px;
+                border: none;
+            }
+            
+            .form-control {
+                border-radius: 10px;
+                border: 2px solid #e9ecef;
+                transition: all 0.3s ease;
+            }
+            
+            .form-control:focus {
+                border-color: var(--accent-color);
+                box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+            }
+
+            .feature-icon {
+                font-size: 3rem;
+                color: #d0b66b;
+                transition: all 0.3s ease;
+            }
+
+            .feature-icon:hover {
+                transform: translateY(-5px);
+                text-shadow: 0 0 15px #d0b66b;
+            }
+
+            .feature-title {
+                color: #d0b66b;
+                margin-top: 1rem;
+                font-weight: 500;
+            }
+        </style>
+    </head>
+    <body>
+<style>
+/* Product card layout: title/desc at top, price/stock at bottom */
+.card.h-100 {
+  display: flex;
+  flex-direction: column;
+}
+.card.h-100 .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+.card.h-100 .card-body .card-title,
+.card.h-100 .card-body .card-text {
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+}
+.card.h-100 .card-body .d-flex.justify-content-between.align-items-center.mb-3 {
+  margin-top: auto;
+  margin-bottom: 0.5rem;
+}
+.card.h-100 .card-body .d-flex.gap-2 {
+  /* Buttons row, stays at very bottom */
+  margin-top: 0;
+}
+</style>
+        <nav class="navbar navbar-expand-lg navbar-dark  fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="{{ path('app_home') }}">
+                    <img src="{{ asset('images/logo1.jpg') }}" alt="CasaLuce Logo" style="height: 60px; width: auto;">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto ">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_home') }}">
+                                <i class="fas fa-home"></i> Accueil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_shop') }}">
+                                <i class="fas fa-store"></i> Boutique
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_about') }}">
+                                <i class="fas fa-info-circle"></i> À propos
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_contact') }}">
+                                <i class="fas fa-envelope"></i> Contact
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <ul class="navbar-nav">
+                        <li class="nav-item position-relative">
+                            <a class="nav-link" href="{{ path('app_cart') }}">
+                                <i class="fas fa-shopping-cart"></i> Panier
+                                {% if app.user %}
+                                    {% set cart = app.user.carts|first %}
+                                    {% if cart and cart.itemCount > 0 %}
+                                        <span class="cart-badge">{{ cart.itemCount }}</span>
+                                    {% endif %}
+                                {% endif %}
+                            </a>
+                        </li>
+                        
+                        {% if app.user %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-user"></i> {{ app.user.firstName }}
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="{{ path('app_profile') }}">
+                                        <i class="fas fa-user-circle"></i> Mon Profil
+                                    </a></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_order_index') }}">
+                                        <i class="fas fa-list"></i> Mes Commandes
+                                    </a></li>
+                                    {% if app.user.isAdmin %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="{{ path('app_admin') }}">
+                                            <i class="fas fa-cog"></i> Administration
+                                        </a></li>
+                                    {% endif %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_logout') }}">
+                                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                    </a></li>
+                                </ul>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_login') }}">
+                                    <i class="fas fa-sign-in-alt"></i> Connexion
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_register') }}">
+                                    <i class="fas fa-user-plus"></i> Inscription
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main style="margin-top: 80px;">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5><i class="fas fa-home"></i> CasaLuce</h5>
+                        <p>Votre boutique en ligne de décoration d'intérieur. Découvrez notre sélection de produits élégants pour embellir votre espace.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Liens rapides</h5>
+                        <ul class="list-unstyled mb-3">
+                            <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                            <li><a href="{{ path('app_shop') }}">Boutique</a></li>
+                            <li><a href="{{ path('app_about') }}">À propos</a></li>
+                            <li><a href="{{ path('app_contact') }}">Contact</a></li>
+                        </ul>
+                        <div class="mb-2 text-center">
+                            <i class="fas fa-phone-alt"></i> <a href="tel:+21650402747" class="text-dark fw-bold">+216 50 402747</a>
+                        </div>
+                        <div class="d-flex justify-content-center gap-3 mb-2">
+                            <a href="https://www.instagram.com/" target="_blank" class="text-danger fs-4" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/Casaluce.tn" target="_blank" class="text-primary fs-4" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://www.tiktok.com/" target="_blank" class="text-dark fs-4" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Contact</h5>
+                        <ul class="list-unstyled">
+                        
+                            <li><i class="fas fa-envelope"></i> contact@casaluce.tn</li>
+                            <li><i class="fas fa-map-marker-alt"></i> 8 Bouelvard de l'Environnement Cité Bassatine, 2097 Boumhel , BEN AROUS, Ben Arous</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-4">
+                <div class="text-center">
+                    <p>&copy; 2025 CasaLuce. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        {# Chatbase widget moved to home page #}
+    </body>
+</html>

@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des coupons{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Gestion des coupons</h1>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <a href="{{ path('admin_coupon_new') }}" class="btn btn-primary mb-3">Créer un nouveau coupon</a>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Type</th>
+                    <th>Réduction</th>
+                    <th>Valide du</th>
+                    <th>Au</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for coupon in coupons %}
+                <tr>
+                    <td>{{ coupon.code }}</td>
+                    <td>{{ coupon.discountType == 'percentage' ? 'Pourcentage' : 'Montant fixe' }}</td>
+                    <td>
+                        {% if coupon.discountType == 'percentage' %}
+                            {{ coupon.discount }}%
+                        {% else %}
+                            {{ coupon.discount }}€
+                        {% endif %}
+                    </td>
+                    <td>{{ coupon.validFrom ? coupon.validFrom|date('d/m/Y') : '' }}</td>
+                    <td>{{ coupon.validUntil ? coupon.validUntil|date('d/m/Y') : '' }}</td>
+                    <td>
+                        <span class="badge {{ coupon.isActive ? 'bg-success' : 'bg-danger' }}">
+                            {{ coupon.isActive ? 'Actif' : 'Inactif' }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ path('admin_coupon_edit', {'id': coupon.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                        <form method="post" action="{{ path('admin_coupon_delete', {'id': coupon.id}) }}" style="display: inline-block" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce coupon ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ coupon.id) }}">
+                            <button class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">Aucun coupon trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

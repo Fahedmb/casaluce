@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la commande {{ order.orderNumber }} - Administration{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="mb-4">
+            <a href="{{ path('app_admin_orders') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Retour aux commandes
+            </a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Informations de la commande -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle"></i> 
+                            Commande #{{ order.orderNumber }}
+                            <span class="badge bg-{{ order.status == constant('App\\Entity\\Order::STATUS_PENDING') ? 'warning' : 
+                                (order.status == constant('App\\Entity\\Order::STATUS_CONFIRMED') ? 'info' : 
+                                (order.status == constant('App\\Entity\\Order::STATUS_DELIVERED') ? 'success' : 'secondary')) }}">
+                                {{ order.statusLabel }}
+                            </span>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Date de commande :</strong></p>
+                                <p>{{ order.createdAt|date('d/m/Y H:i') }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Total :</strong></p>
+                                <p>{{ order.formattedTotalAmount }}</p>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Mode de paiement :</strong></p>
+                                <p>{{ order.paymentMethod }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Numéro de suivi :</strong></p>
+                                <p>{{ order.trackingNumber ?: 'Non disponible' }}</p>
+                            </div>
+                        </div>
+
+                        {% if order.notes %}
+                            <div class="mb-3">
+                                <p class="mb-1"><strong>Notes :</strong></p>
+                                <p>{{ order.notes }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Articles de la commande -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-shopping-basket"></i> Articles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Produit</th>
+                                        <th>Prix unitaire</th>
+                                        <th>Quantité</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order.orderItems %}
+                                        <tr>
+                                            <td>{{ item.product.name }}</td>
+                                            <td>{{ item.formattedUnitPrice }}</td>
+                                            <td>{{ item.quantity }}</td>
+                                            <td class="text-end">{{ item.formattedSubtotal }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    <tr>
+                                        <td colspan="3" class="text-end"><strong>Total</strong></td>
+                                        <td class="text-end"><strong>{{ order.formattedTotalAmount }}</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <!-- Informations client -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user"></i> Client</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-1"><strong>Nom :</strong></p>
+                        <p>{{ order.user.firstName }} {{ order.user.lastName }}</p>
+                        
+                        <p class="mb-1"><strong>Email :</strong></p>
+                        <p>{{ order.user.email }}</p>
+
+                        {% if order.user.phone %}
+                            <p class="mb-1"><strong>Téléphone :</strong></p>
+                            <p>{{ order.user.phone }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Adresses -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-map-marker-alt"></i> Adresses</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <p class="mb-1"><strong>Adresse de livraison :</strong></p>
+                            <p class="mb-0">{{ order.shippingAddress|nl2br }}</p>
+                        </div>
+
+                        <div>
+                            <p class="mb-1"><strong>Adresse de facturation :</strong></p>
+                            <p class="mb-0">{{ order.billingAddress|nl2br }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

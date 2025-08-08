@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12">
+                <h2><i class="fas fa-list"></i> Mes commandes</h2>
+                
+                {% if orders is empty %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Vous n'avez pas encore passé de commande.
+                        <a href="{{ path('app_shop') }}" class="alert-link">Découvrir nos produits</a>
+                    </div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>N° Commande</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in orders %}
+                                    <tr>
+                                        <td>{{ order.orderNumber }}</td>
+                                        <td>{{ order.createdAt|date('d/m/Y H:i') }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ order.status == 'pending' ? 'warning' : (order.status == 'shipped' ? 'info' : (order.status == 'delivered' ? 'success' : 'secondary')) }}">
+                                                {{ order.statusLabel }}
+                                            </span>
+                                        </td>
+                                        <td>{{ order.totalAmount ? order.formattedTotalAmount : '0,00 TND' }}</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="{{ path('app_order_show', {'id': order.id}) }}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i> Voir
+                                                </a>
+                                                {% if order.status == constant('App\\Entity\\Order::STATUS_PENDING') %}
+                                                    <form method="post" action="{{ path('app_order_cancel', {'id': order.id}) }}" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette commande ?');">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                            <i class="fas fa-times"></i> Annuler
+                                                        </button>
+                                                    </form>
+                                                {% endif %}
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %} 

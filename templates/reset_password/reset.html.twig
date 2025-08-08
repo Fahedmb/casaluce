@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réinitialisation du mot de passe{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 class="h3 mb-3 font-weight-normal text-center">Réinitialiser votre mot de passe</h1>
+
+                        {{ form_start(resetForm) }}
+                            {{ form_row(resetForm.plainPassword.first, {
+                                'label': 'Nouveau mot de passe',
+                                'attr': {'class': 'form-control'}
+                            }) }}
+                            {{ form_row(resetForm.plainPassword.second, {
+                                'label': 'Répéter le mot de passe',
+                                'attr': {'class': 'form-control'}
+                            }) }}
+
+                            <button class="btn btn-primary w-100 mt-3" type="submit">
+                                Réinitialiser le mot de passe
+                            </button>
+                        {{ form_end(resetForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

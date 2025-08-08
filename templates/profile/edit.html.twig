@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h3><i class="fas fa-user-edit"></i> Modifier mon profil</h3>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(profileForm) }}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        {{ form_label(profileForm.firstName) }}
+                                        {{ form_widget(profileForm.firstName, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(profileForm.firstName) }}
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        {{ form_label(profileForm.lastName) }}
+                                        {{ form_widget(profileForm.lastName, {'attr': {'class': 'form-control'}}) }}
+                                        {{ form_errors(profileForm.lastName) }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(profileForm.email) }}
+                                {{ form_widget(profileForm.email, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(profileForm.email) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(profileForm.address) }}
+                                {{ form_widget(profileForm.address, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(profileForm.address) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(profileForm.phone) }}
+                                {{ form_widget(profileForm.phone, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(profileForm.phone) }}
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Enregistrer les modifications
+                                </button>
+                                <a href="{{ path('app_profile') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left"></i> Retour au profil
+                                </a>
+                            </div>
+                        {{ form_end(profileForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 

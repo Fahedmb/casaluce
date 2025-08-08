@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande {{ order.orderNumber }} - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-receipt"></i> Commande {{ order.orderNumber }}</h2>
+                    <a href="{{ path('app_order_index') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour aux commandes
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5><i class="fas fa-shopping-bag"></i> Produits commandés</h5>
+                            </div>
+                            <div class="card-body">
+                                {% for item in order.orderItems %}
+                                    <div class="row mb-3 align-items-center">
+                                        <div class="col-md-2">
+                                            {% if item.product.image %}
+                                                                                     
+
+                                                <img src="{{ asset('images/products/') ~ item.product.image }}" alt="{{ item.product.name }}" class="img-fluid">
+                                            {% else %}
+                                                <div class="bg-light text-center py-3">
+                                                    <i class="fas fa-image text-muted"></i>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>{{ item.product.name }}</h6>
+                                            <small class="text-muted">{{ item.product.category.name }}</small>
+                                        </div>
+                                        <div class="col-md-2 text-center">
+                                            <span class="badge bg-secondary">{{ item.quantity }}x</span>
+                                        </div>
+                                        <div class="col-md-2 text-end">
+                                            <strong>{{ item.formattedSubtotal }}</strong>
+                                        </div>
+                                    </div>
+                                    {% if not loop.last %}<hr>{% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5><i class="fas fa-info-circle"></i> Informations</h5>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Statut :</strong> 
+                                    <span class="badge bg-{{ order.status == 'pending' ? 'warning' : (order.status == 'shipped' ? 'info' : (order.status == 'delivered' ? 'success' : 'secondary')) }}">
+                                        {{ order.status == 'pending' ? 'En attente' : (order.status == 'confirmed' ? 'Confirmée' : (order.status == 'shipped' ? 'Expédiée' : (order.status == 'delivered' ? 'Livrée' : 'Inconnu'))) }}
+                                    </span>
+                                </p>
+                                <p><strong>Date :</strong> {{ order.createdAt|date('d/m/Y H:i') }}</p>
+                                <p><strong>Total :</strong> <span class="h5 text-primary">{{ order.formattedTotalAmount }}</span></p>
+                                
+                                {% if order.trackingNumber %}
+                                    <p><strong>Numéro de suivi :</strong> {{ order.trackingNumber }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h5><i class="fas fa-map-marker-alt"></i> Adresse de livraison</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-0">{{ order.shippingAddress|nl2br }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %} 

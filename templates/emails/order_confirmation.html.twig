@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Confirmation de votre comma                <div class="total">
+                    <p>Total : {{ order.totalAmount|number_format(2, ',', ' ') }} TND</p>
+                </div> - CasaLuce</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                background-color: #f4f4f4;
+                font-family: Arial, sans-serif;
+            }
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+                background-color: #ffffff;
+                padding: 30px;
+                border-radius: 5px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            .header {
+                text-align: center;
+                padding-bottom: 20px;
+                border-bottom: 2px solid #eee;
+            }
+            .order-info {
+                margin: 20px 0;
+                padding: 20px;
+                background-color: #f8f9fa;
+                border-radius: 5px;
+            }
+            .order-details {
+                margin: 20px 0;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+            }
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+            th {
+                background-color: #f8f9fa;
+            }
+            .total {
+                font-size: 18px;
+                font-weight: bold;
+                text-align: right;
+                padding: 15px 0;
+                border-top: 2px solid #eee;
+            }
+            .footer {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+                text-align: center;
+                color: #666;
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Merci pour votre commande !</h1>
+                <p>Votre commande #{{ order.orderNumber }} a été confirmée</p>
+                {% if app.debug %}
+                <!-- Debug Info:
+                    Order ID: {{ order.id }}
+                    Order Number: {{ order.orderNumber }}
+                    Customer: {{ order.user.fullName }}
+                    Total Items: {{ order.orderItems|length }}
+                -->
+                {% endif %}
+            </div>
+
+            <div class="order-info">
+                <h3>Détails de la livraison</h3>
+                <p><strong>Nom :</strong> {{ order.user.fullName }}</p>
+                <p><strong>Adresse :</strong> {{ order.user.address }}</p>
+                <p><strong>Email :</strong> {{ order.user.email }}</p>
+                <p><strong>Téléphone :</strong> {{ order.user.phone }}</p>
+                <p><strong>Date de commande :</strong> {{ order.createdAt|date('d/m/Y H:i') }}</p>
+            </div>
+
+            <div class="order-details">
+                <h3>Articles commandés</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Quantité</th>
+                            <th>Prix unitaire</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.orderItems %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.unitPrice|number_format(2, ',', ' ') }} TND</td>
+                                <td>{{ item.subtotal|number_format(2, ',', ' ') }} TND</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="total">
+                    <p>Total : {{ order.totalAmount|number_format(2, ',', ' ') }} TND</p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>Merci d'avoir choisi CasaLuce ! Nous espérons vous revoir bientôt.</p>
+                <p>Pour toute question concernant votre commande, n'hésitez pas à nous contacter.</p>
+                <p>L'équipe CasaLuce</p>
+            </div>
+        </div>
+    </body>
+</html>

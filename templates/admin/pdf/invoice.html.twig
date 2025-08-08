@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Facture #{{ order.orderNumber }}</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #2C3E50;
+            --accent-color: #1ABC9C;
+            --background-light: #F8FAFB;
+            --text-color: #34495E;
+            --border-color: #E5E9F2;
+        }
+        
+        body {
+            font-family: DejaVu Sans, Arial, sans-serif;
+            line-height: 1.4;
+            margin: 0;
+            padding: 15px;
+            color: var(--text-color);
+            font-size: 12px;
+            background-color: white;
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            max-width: 100px;
+            height: auto;
+        }
+
+        .invoice-details {
+            margin: 15px 0;
+            padding: 12px;
+            background-color: var(--background-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .invoice-details p {
+            margin: 4px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--background-light);
+        }
+
+        .total-section {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.1em;
+        }
+
+        .total-section table {
+            background-color: var(--background-light);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .total-section td {
+            border: none;
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 2px solid var(--primary-color);
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-color);
+        }
+
+        .footer p {
+            margin: 3px 0;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0 0 15px 0;
+            font-size: 24px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin: 0 0 8px 0;
+            font-size: 16px;
+        }
+
+        strong {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <table style="width: 100%; margin-bottom: 20px;">
+            <tr>
+                <td style="width: 40%; vertical-align: top;">
+                    {% if logo is not empty %}
+                        <img src="{{ logo }}" alt="Logo CasaLuce" style="max-width: 120px; height: auto;">
+                    {% else %}
+                        <div style="border: 2px solid var(--primary-color); border-radius: 8px; padding: 12px; display: inline-block; background-color: white;">
+                            <h2 style="margin: 0; color: var(--primary-color); font-size: 24px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">CasaLuce</h2>
+                            <div style="color: var(--text-color); font-size: 12px; margin-top: 4px; font-style: italic;">Votre boutique de décoration</div>
+                        </div>
+                    {% endif %}
+                </td>
+                <td style="width: 60%; vertical-align: top; text-align: right;">
+                    <div style="background-color: var(--background-light); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                        <h2 style="color: var(--primary-color); margin-bottom: 8px; font-size: 18px;">{{ companyInfo.name }}</h2>
+                        <p style="margin: 0; color: var(--text-color); font-size: 12px;">
+                            <span style="display: inline-block; margin-right: 5px;">🏠</span> {{ companyInfo.address }}<br>
+                            <span style="display: inline-block; margin-right: 5px;">📍</span> {{ companyInfo.city }}<br>
+                            <span style="display: inline-block; margin-right: 5px;">📞</span> {{ companyInfo.phone }}<br>
+                            <span style="display: inline-block; margin-right: 5px;">✉️</span> {{ companyInfo.email }}
+                        </p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <h1 style="color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+            <span style="display: inline-block; margin-right: 10px;">💳</span> Facture #{{ order.orderNumber }}
+        </h1>
+    </div>
+
+    <div class="invoice-details">
+        <p><span style="display: inline-block; margin-right: 5px;">📅</span> <strong>Date de commande:</strong> {{ order.createdAt|date('d/m/Y') }}</p>
+        <p><span style="display: inline-block; margin-right: 5px;">📄</span> <strong>Numéro de facture:</strong> F-{{ order.orderNumber }}</p>
+        <p><span style="display: inline-block; margin-right: 5px;">📋</span> <strong>Statut:</strong> {{ order.statusLabel }}</p>
+    </div>
+
+    <table style="width: 100%; margin: 20px 0; border: none;">
+        <tr>
+            <td style="width: 50%; vertical-align: top; padding: 10px; border: none;">
+                <div class="billing-details">
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">
+                        <span style="display: inline-block; margin-right: 5px;">🏠</span> Adresse de facturation
+                    </h3>
+                    <p style="margin: 0;">
+                        <span style="display: inline-block; margin-right: 5px;">👤</span> {{ order.user.firstName }} {{ order.user.lastName }}<br>
+                        <span style="display: inline-block; margin-right: 5px;">📍</span> {% if order.billingAddress is defined and order.billingAddress %}
+                            {{ order.billingAddress|nl2br }}
+                        {% else %}
+                            {{ order.user.address|nl2br }}
+                        {% endif %}<br>
+                        <span style="display: inline-block; margin-right: 5px;">✉</span> {{ order.user.email }}
+                    </p>
+                </div>
+            </td>
+            <td style="width: 50%; vertical-align: top; padding: 10px; border: none;">
+                <div class="shipping-details">
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">
+                        <span style="display: inline-block; margin-right: 5px;">🚚</span> Adresse de livraison
+                    </h3>
+                    <p style="margin: 0;">
+                        <span style="display: inline-block; margin-right: 5px;">👤</span> {{ order.user.firstName }} {{ order.user.lastName }}<br>
+                        <span style="display: inline-block; margin-right: 5px;">📍</span> {% if order.shippingAddress is defined and order.shippingAddress %}
+                            {{ order.shippingAddress|nl2br }}
+                        {% else %}
+                            {{ order.user.address|nl2br }}
+                        {% endif %}
+                    </p>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th><span style="display: inline-block; margin-right: 5px;">🎁</span> Produit</th>
+                <th><span style="display: inline-block; margin-right: 5px;">💰</span> Prix unitaire</th>
+                <th><span style="display: inline-block; margin-right: 5px;">📉</span> Quantité</th>
+                <th><span style="display: inline-block; margin-right: 5px;">💲</span> Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.orderItems %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.formattedUnitPrice }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.formattedSubtotal }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <table style="width: 300px; margin-left: auto; border: none;">
+            <tr>
+                <td style="text-align: right; border: none;">
+                    <span style="display: inline-block; margin-right: 5px;">💰</span>
+                    <strong>Sous-total HT:</strong>
+                </td>
+                <td style="text-align: right; border: none;">{{ (order.totalAmount / 1.2)|number_format(2, ',', ' ') }} TND</td>
+            </tr>
+            <tr>
+                <td style="text-align: right; border: none;">
+                    <span style="display: inline-block; margin-right: 5px;">💰</span>
+                    <strong>TVA (20%):</strong>
+                </td>
+                <td style="text-align: right; border: none;">{{ (order.totalAmount - (order.totalAmount / 1.2))|number_format(2, ',', ' ') }} TND</td>
+            </tr>
+            <tr>
+                <td style="text-align: right; border: none; padding-top: 10px;">
+                    <span style="display: inline-block; margin-right: 5px;">💲</span>
+                    <strong>Total TTC:</strong>
+                </td>
+                <td style="text-align: right; border: none; padding-top: 10px;"><strong>{{ order.formattedTotalAmount }}</strong></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>
+            <span style="font-size: 11px;">❤️ Merci de votre confiance !</span>
+        </p>
+    </div>
+</body>
+</html>

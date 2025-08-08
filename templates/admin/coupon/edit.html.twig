@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le coupon{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Modifier le coupon</h1>
+
+        {{ form_start(form) }}
+            <div class="row">
+                <div class="col-md-6">
+                    {{ form_row(form.code) }}
+                    {{ form_row(form.description) }}
+                    {{ form_row(form.discountType) }}
+                    {{ form_row(form.discount) }}
+                </div>
+                <div class="col-md-6">
+                    {{ form_row(form.minimumPurchase) }}
+                    {{ form_row(form.validFrom) }}
+                    {{ form_row(form.validUntil) }}
+                    {{ form_row(form.isActive) }}
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('admin_coupon_index') }}" class="btn btn-secondary">Retour à la liste</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

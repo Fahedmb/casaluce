@@ -1,0 +1,149 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <h1 class="mb-4"><i class="fas fa-shopping-cart"></i> Mon Panier</h1>
+
+        {% if not cart or cart.isEmpty %}
+            <div class="text-center py-5">
+                <i class="fas fa-shopping-cart" style="font-size: 4rem; color: #ccc;"></i>
+                <h3 class="mt-3">Votre panier est vide</h3>
+                <p class="text-muted">Découvrez nos produits et commencez vos achats !</p>
+                <a href="{{ path('app_shop') }}" class="btn btn-primary">
+                    <i class="fas fa-store"></i> Aller à la boutique
+                </a>
+            </div>
+        {% else %}
+            <div class="row">
+                <!-- Liste des produits -->
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-list"></i> Produits dans votre panier</h5>
+                        </div>
+                        <div class="card-body">
+                            {% for cartItem in cart.cartItems %}
+                                <div class="row align-items-center mb-3 p-3 border rounded">
+                                    <div class="col-md-2">
+                                        {% if cartItem.product.image %}
+                                            <img src="{{ asset('images/products/' ~ cartItem.product.image) }}" class="img-fluid rounded" alt="{{ cartItem.product.name }}" style="height: 80px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 80px;">
+                                                <i class="fas fa-image" style="font-size: 2rem; color: #ccc;"></i>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h6 class="mb-1">{{ cartItem.product.name }}</h6>
+                                        {% if cartItem.product.isOnPromotion %}
+                                            <small class="text-danger">{{ cartItem.formattedUnitPrice }}</small>
+                                            <small class="text-muted text-decoration-line-through d-block">{{ cartItem.product.originalFormattedPrice }}</small>
+                                            <small class="badge bg-danger">-{{ cartItem.product.discountPercentage }}%</small>
+                                        {% else %}
+                                            <small class="text-muted">{{ cartItem.formattedUnitPrice }}</small>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-3">
+                                        <form method="post" action="{{ path('app_cart_update', {'id': cartItem.id}) }}" class="d-flex align-items-center">
+                                            <input type="number" name="quantity" value="{{ cartItem.quantity }}" min="1" max="{{ cartItem.product.stock }}" class="form-control form-control-sm" style="width: 90px;">
+                                            <button type="submit" class="btn btn-outline-primary btn-sm ms-2">
+                                                <i class="fas fa-sync-alt"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <div class="col-md-2 text-end">
+                                        <strong>{{ cartItem.formattedSubtotal }}</strong>
+                                    </div>
+                                    <div class="col-md-1 text-end">
+                                        <form method="post" action="{{ path('app_cart_remove', {'id': cartItem.id}) }}" class="d-inline">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir retirer ce produit ?')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Résumé de la commande -->
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-calculator"></i> Résumé</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Sous-total :</span>
+                                <strong>{{ cart.formattedTotalAmount }}</strong>
+                            </div>
+                            {% set totalSavings = 0 %}
+                            {% for cartItem in cart.cartItems %}
+                                {% if cartItem.product.isOnPromotion %}
+                                    {% set itemSaving = (cartItem.product.price - cartItem.product.currentPrice) * cartItem.quantity %}
+                                    {% set totalSavings = totalSavings + itemSaving %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if totalSavings > 0 %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Économies :</span>
+                                <strong class="text-success">-{{ totalSavings|number_format(2, ',', ' ') }} TND</strong>
+                            </div>
+                            {% endif %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Livraison :</span>
+                                <span class="text-success">Gratuite</span>
+                            </div>
+                            
+                            {% if cart.coupon %}
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Réduction ({{ cart.coupon.code }}) :</span>
+                                    <span class="text-success">
+                                        {% if cart.coupon.discountType == 'percentage' %}
+                                            -{{ cart.coupon.discount }}%
+                                        {% else %}
+                                            -{{ cart.coupon.discount }} TND
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            {% else %}
+                                <form action="{{ path('app_cart_apply_coupon') }}" method="post" class="mb-3">
+                                    <div class="input-group">
+                                        <input type="text" name="coupon_code" class="form-control" placeholder="Code promo">
+                                        <button type="submit" class="btn btn-outline-secondary">Appliquer</button>
+                                    </div>
+                                    {% for message in app.flashes('error') %}
+                                        <div class="text-danger small mt-1">{{ message }}</div>
+                                    {% endfor %}
+                                </form>
+                            {% endif %}
+                            
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="h5">Total :</span>
+                                <strong class="h5 text-primary">{{ cart.formattedTotalAmount }}</strong>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="{{ path('app_order_checkout') }}" class="btn btn-primary">
+                                    <i class="fas fa-credit-card"></i> Passer la commande
+                                </a>
+                                <a href="{{ path('app_shop') }}" class="btn btn-outline-primary">
+                                    <i class="fas fa-plus"></i> Continuer les achats
+                                </a>
+                                <form method="post" action="{{ path('app_cart_clear') }}" class="d-inline">
+                                    <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('Êtes-vous sûr de vouloir vider votre panier ?')">
+                                        <i class="fas fa-trash"></i> Vider le panier
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %} 

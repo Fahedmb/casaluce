@@ -1,0 +1,156 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }} - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb px-4 py-2 mb-4 bg-white rounded-4 shadow-sm align-items-center" style="--bs-breadcrumb-divider: '>'">
+                <li class="breadcrumb-item d-flex align-items-center">
+                    <i class="fas fa-home me-1 text-warning"></i>
+                    <a href="{{ path('app_home') }}" class="text-decoration-none text-dark">Accueil</a>
+                </li>
+                <li class="breadcrumb-item d-flex align-items-center">
+                    <i class="fas fa-store me-1 text-warning"></i>
+                    <a href="{{ path('app_shop') }}" class="text-decoration-none text-dark">Boutique</a>
+                </li>
+                <li class="breadcrumb-item active d-flex align-items-center">
+                    <i class="fas fa-tag me-1 text-warning"></i>
+                    <span>{{ product.name }}</span>
+                </li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <!-- Image du produit -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 bg-light h-100 d-flex align-items-center justify-content-center p-3">
+                    {% if product.image %}
+                        <img src="{{ asset('images/products/' ~ product.image) }}" class="img-fluid rounded-4 shadow zoomable-image" alt="{{ product.name }}" style="max-width: 100%; max-height: 400px; width: auto; height: auto; cursor: zoom-in; background: #fff;" data-bs-toggle="modal" data-bs-target="#zoomImageModal">
+                        <!-- Modal for zoomed image -->
+                        <div class="modal fade" id="zoomImageModal" tabindex="-1" aria-labelledby="zoomImageModalLabel" aria-hidden="true">
+                          <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content bg-transparent border-0">
+                              <div class="modal-body p-0 d-flex justify-content-center align-items-center">
+                                <img src="{{ asset('images/products/' ~ product.image) }}" class="img-fluid rounded shadow" alt="{{ product.name }}" style="max-width: 90vw; max-height: 80vh; background: #fff;">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    {% else %}
+                        <div class="bg-white d-flex align-items-center justify-content-center rounded-4 shadow-sm" style="height: 400px; width: 100%;">
+                            <i class="fas fa-image" style="font-size: 5rem; color: #ccc;"></i>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Informations du produit -->
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4">
+                    <h1 class="mb-3 fw-bold text-dark">{{ product.name }}</h1>
+                    <div class="mb-3">
+                        {% if product.isOnPromotion %}
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="h2 fw-bold" style="color: #d0b66b;">{{ product.formattedPrice }}</span>
+                                <span class="text-decoration-line-through text-muted h5 mb-0">{{ product.originalFormattedPrice }}</span>
+                                <span class="badge bg-danger ms-2">-{{ product.discountPercentage }}%</span>
+                            </div>
+                            {% if product.promotionEndDate %}
+                                <small class="text-muted">Promotion valable jusqu'au {{ product.promotionEndDate|date('d/m/Y') }}</small>
+                            {% endif %}
+                        {% else %}
+                            <span class="h2 fw-bold" style="color: #d0b66b;">{{ product.formattedPrice }}</span>
+                        {% endif %}
+                        {% if product.isInStock %}
+                            <span class="badge bg-success ms-2">En stock</span>
+                        {% else %}
+                            <span class="badge bg-danger ms-2">Rupture</span>
+                        {% endif %}
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-muted">{{ product.description }}</p>
+                    </div>
+                    <ul class="list-group list-group-flush mb-4">
+                        {% if product.category %}
+                            <li class="list-group-item bg-transparent px-0"><strong>Catégorie :</strong> <a href="{{ path('app_shop', {'category': product.category.id}) }}" class="text-decoration-none text-warning fw-semibold">{{ product.category.name }}</a></li>
+                        {% endif %}
+                        {% if product.sku %}
+                            <li class="list-group-item bg-transparent px-0"><strong>Référence :</strong> {{ product.sku }}</li>
+                        {% endif %}
+                        {% if product.weight %}
+                            <li class="list-group-item bg-transparent px-0"><strong>Poids :</strong> {{ product.weight }} kg</li>
+                        {% endif %}
+                        {% if product.dimensions %}
+                            <li class="list-group-item bg-transparent px-0"><strong>Dimensions :</strong> {{ product.dimensions }}</li>
+                        {% endif %}
+                    </ul>
+                    {% if product.isInStock %}
+                        <form method="post" action="{{ path('app_cart_add', {'id': product.id}) }}" class="mb-3">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-4">
+                                    <label for="quantity" class="form-label">Quantité</label>
+                                    <input type="number" class="form-control border-warning rounded-3" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}">
+                                </div>
+                                <div class="col-md-8">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-3 fw-bold">
+                                        <i class="fas fa-cart-plus"></i> Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    {% endif %}
+                    <div class="alert alert-info rounded-3 mt-3">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Stock disponible :</strong> {{ product.stock }} unité(s)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produits similaires -->
+        {% if product.category and product.category.products|length > 1 %}
+            <div class="mt-5">
+                <h3 class="fw-bold text-dark mb-4"><i class="fas fa-th-large text-warning me-2"></i>Produits similaires</h3>
+                <div class="row g-4">
+                    {% set count = 0 %}
+                    {% for similarProduct in product.category.products %}
+                        {% if similarProduct.id != product.id and similarProduct.isActive %}
+                            {% if count < 3 %}
+                                <div class="col-md-4">
+                                    <div class="card h-100 border-0 shadow-sm rounded-4">
+                                        {% if similarProduct.image %}
+                                            <img src="{{ asset('images/products/' ~ similarProduct.image) }}" class="card-img-top rounded-top-4" alt="{{ similarProduct.name }}" style="height: 200px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center rounded-top-4" style="height: 200px;">
+                                                <i class="fas fa-image" style="font-size: 3rem; color: #ccc;"></i>
+                                            </div>
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h5 class="card-title fw-bold text-dark">{{ similarProduct.name }}</h5>
+                                            <p class="card-text text-muted">{{ similarProduct.description|slice(0, 100) }}...</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex flex-column">
+                                                    {% if similarProduct.isOnPromotion %}
+                                                        <span class="h6 fw-bold" style="color: #d0b66b;">{{ similarProduct.formattedPrice }}</span>
+                                                        <small class="text-decoration-line-through text-muted">{{ similarProduct.originalFormattedPrice }}</small>
+                                                    {% else %}
+                                                        <span class="h6 fw-bold" style="color: #d0b66b;">{{ similarProduct.formattedPrice }}</span>
+                                                    {% endif %}
+                                                </div>
+                                                <a href="{{ path('app_product_show', {'id': similarProduct.id}) }}" class="btn btn-primary btn-sm rounded-3 fw-semibold">
+                                                    <i class="fas fa-eye"></i> Voir
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% set count = count + 1 %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %} 

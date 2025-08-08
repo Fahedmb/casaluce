@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - CasaLuce{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="text-center mb-5"><i class="fas fa-info-circle"></i> À propos de CasaLuce</h1>
+                
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h3 class="mb-3"><i class="fas fa-map-marker-alt"></i> Où nous trouver ?</h3>
+                        <div class="ratio ratio-16x9">
+                            <iframe
+                                src="https://www.google.com/maps?q=36.73190237368006,10.314597228283976&hl=fr&z=16&output=embed"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h3>Notre histoire</h3>
+                        <p>CasaLuce est né de la passion pour la décoration d'intérieur. Notre équipe de passionnés sélectionne avec soin chaque produit pour vous offrir une expérience d'achat unique et satisfaisante.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h3>Notre mission</h3>
+                        <p>Nous nous engageons à vous proposer des produits de qualité, à des prix compétitifs, pour transformer votre intérieur en un espace qui vous ressemble.</p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h3>Nos valeurs</h3>
+                        <ul>
+                            <li><strong>Qualité :</strong> Nous sélectionnons uniquement des produits de qualité</li>
+                            <li><strong>Service :</strong> Notre équipe est à votre écoute pour vous accompagner</li>
+                            <li><strong>Innovation :</strong> Nous suivons les dernières tendances en décoration</li>
+                            <li><strong>Durabilité :</strong> Nous privilégions les produits respectueux de l'environnement</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="{{ path('app_shop') }}" class="btn btn-primary">
+                        <i class="fas fa-store"></i> Découvrir nos produits
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %} 
